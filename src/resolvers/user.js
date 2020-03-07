@@ -1,12 +1,30 @@
 import bcrypt from 'bcrypt'
-import { UserModel, User } from '../model/user'
-import { CreateBaseResolver } from './core/baseResolver'
-import { formatUserEmail } from '../util/user'
+import { User, UserTC } from '../models/user'
+import { formatUserEmail } from '../utils/user'
 import jwt from 'jsonwebtoken'
 import crypto from 'crypto'
 import Config from '../config'
+import { CreateBaseResolver } from './core/baseResolver'
 
-export const UserTC = CreateBaseResolver(User, UserModel)
+CreateBaseResolver(User, UserTC)
+
+UserTC.addResolver({
+  name: 'currentUser',
+  type: UserTC,
+  kind: 'query',
+  args: {},
+  resolve: async ({ source, args, context, info }) => {
+    const currentUser = context.user
+    if (!currentUser) {
+      return new Error('please login')
+    }
+    const user = await User.find({ _id: currentUser.id })
+    if (!user) {
+      return new Error('please login')
+    }
+    return user
+  }
+})
 
 UserTC.addResolver({
   name: 'createUser',
@@ -131,11 +149,13 @@ UserTC.addResolver({
 export const UserQueryFields = {
   userById: UserTC.getResolver('findById'),
   userOne: UserTC.getResolver('findOne'),
-  userMany: UserTC.getResolver('findMany')
+  userMany: UserTC.getResolver('findMany'),
+  userCurrent: UserTC.getResolver('currentUser')
 }
 
 export const UserMutationFields = {
   userCreateOne: UserTC.getResolver('createUser'),
   tokenCreate: UserTC.getResolver('createToken'),
-  tokenRefresh: UserTC.getResolver('refreshToken')
+  tokenRefresh: UserTC.getResolver('refreshToken'),
+  userDelete: UserTC.getResolver('deleteResolver')
 }
