@@ -178,7 +178,7 @@ app.use((req, res, next) => {
   next(createError(404))
 })
 
-const databaseUtil = require('./util/db')
+const databaseUtil = require('./utils/db')
 databaseUtil.connectDatabase(() => {
   console.log('db start!')
 })

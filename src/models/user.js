@@ -1,5 +1,6 @@
 import { model } from 'mongoose'
 import { CreateSchema, CreateBaseQuery } from './core/baseModel'
+import { CreateBaseComposer } from './core/baseComposer'
 
 export const UserSchema = CreateSchema({
   email: {
@@ -17,3 +18,4 @@ export const UserSchema = CreateSchema({
 
 export const UserModel = model('User', UserSchema)
 export const User = CreateBaseQuery(UserModel)
+export const UserTC = CreateBaseComposer(UserModel)

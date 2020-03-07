@@ -1,11 +1,4 @@
-import { composeWithMongoose } from 'graphql-compose-mongoose/node8'
-import { composeWithRelay } from 'graphql-compose-relay'
-const customizationOptions = {}
-
-export const CreateBaseResolver = (modelObject, QueryModel) => {
-  const ModelTC = composeWithRelay(
-    composeWithMongoose(QueryModel, customizationOptions)
-  )
+export const CreateBaseResolver = (modelObject, ModelTC) => {
   ModelTC.addResolver({
     name: 'deleteResolver',
     type: 'Boolean',
@@ -26,7 +19,6 @@ export const CreateBaseResolver = (modelObject, QueryModel) => {
       return object
     }
   })
-  return ModelTC
 }
 
 export const requireLoginWrapper = next => async rp => {
