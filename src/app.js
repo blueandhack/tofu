@@ -1,10 +1,10 @@
 import schema from './schema'
-import winston from 'winston'
-import { ApolloLoggingExtension } from './helper/ApolloLoggingExtension'
 import { ApolloServer } from 'apollo-server-express'
 import jsonWebToken from 'jsonwebtoken'
 import jwt from 'express-jwt'
 import Config from './config'
+import { apolloLoggingPlugin } from './helper/apolloLoggingPlugin'
+import { express as voyagerMiddleware } from 'graphql-voyager/middleware'
 const createError = require('http-errors')
 const express = require('express')
 const path = require('path')
@@ -14,44 +14,6 @@ const favicon = require('serve-favicon')
 const cors = require('cors')
 
 const app = express()
-
-const {
-  format: { combine, timestamp, prettyPrint }
-} = winston
-const winstonLogger = winston.createLogger()
-const DailyRotateFile = require('winston-daily-rotate-file')
-// check evn variable
-if (process.env.NODE_ENV === 'development') {
-  winstonLogger.configure({
-    level: 'error',
-    format: combine(timestamp(), prettyPrint()),
-    transports: [
-      new winston.transports.Console(),
-      new DailyRotateFile({
-        filename: './logs/graphql-%DATE%.log',
-        datePattern: 'YYYY-MM-DD',
-        zippedArchive: true,
-        maxSize: '20m',
-        maxFiles: '1d'
-      })
-    ]
-  })
-} else {
-  winstonLogger.configure({
-    level: 'error',
-    format: winston.format.json(),
-    transports: [
-      new winston.transports.Console(),
-      new DailyRotateFile({
-        filename: './logs/graphql-%DATE%.log',
-        datePattern: 'YYYY-MM-DD-HH',
-        zippedArchive: true,
-        maxSize: '20m',
-        maxFiles: '7d'
-      })
-    ]
-  })
-}
 
 const whitelist = [
   // Allow domains here
@@ -95,6 +57,7 @@ app.use(
   jwt({
     secret: Config.jwt.secret,
     credentialsRequired: false,
+    algorithms: ['HS256'],
     getToken: req => {
       if (
         req.headers.authorization &&
@@ -148,11 +111,7 @@ const server = new ApolloServer({
     }
   },
   playground: process.env.NODE_ENV === 'development',
-  extensions: [() => new ApolloLoggingExtension(winstonLogger)],
-  // formatError: error => {
-  //   console.error(error)
-  //   return error
-  // },
+  plugins: [{ requestDidStart: apolloLoggingPlugin.requestDidStart }],
   tracing: process.env.NODE_ENV === 'development'
 })
 server.applyMiddleware({ app })
@@ -168,7 +127,7 @@ app.get('/', (req, res, next) => {
   res.end()
 })
 
-app.get('/robots.txt', function(req, res) {
+app.get('/robots.txt', function (req, res) {
   res.type('text/plain')
   res.send('User-agent: *\nDisallow: /')
 })
@@ -182,6 +141,11 @@ const databaseUtil = require('./utils/db')
 databaseUtil.connectDatabase(() => {
   console.log('db start!')
 })
+
+if (process.env.NODE_ENV === 'development') {
+  // add voyager
+  app.use('/voyager', voyagerMiddleware({ endpointUrl: '/graphql' }))
+}
 
 // error handler
 app.use((err, req, res, next) => {
