@@ -1,4 +1,4 @@
-import { composeWithMongoose } from 'graphql-compose-mongoose/node8'
+import { composeWithMongoose } from 'graphql-compose-mongoose'
 import { composeWithRelay } from 'graphql-compose-relay'
 const customizationOptions = {}
 

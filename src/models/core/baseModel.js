@@ -71,9 +71,7 @@ export const CreateBaseQuery = (QueryModel, extraQuery = {}) => {
       }
       docs.$set.updatedAt = new Date().getTime()
       try {
-        result = await QueryModel.updateMany(query, docs, options)
-          .lean()
-          .exec()
+        result = await QueryModel.updateMany(query, docs, options).lean().exec()
       } catch (error) {
         return error
       }
@@ -82,9 +80,7 @@ export const CreateBaseQuery = (QueryModel, extraQuery = {}) => {
     find: async query => {
       let result
       try {
-        result = await QueryModel.findOne(query)
-          .lean()
-          .exec()
+        result = await QueryModel.findOne(query).lean().exec()
       } catch (error) {
         return error
       }
@@ -93,9 +89,7 @@ export const CreateBaseQuery = (QueryModel, extraQuery = {}) => {
     findAll: async query => {
       let result
       try {
-        result = await QueryModel.find(query)
-          .lean()
-          .exec()
+        result = await QueryModel.find(query).lean().exec()
       } catch (error) {
         return error
       }
