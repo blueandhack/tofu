@@ -38,10 +38,7 @@ UserTC.addResolver({
     const { password } = args
     let { email } = args
     email = formatUserEmail(email)
-    const md5Password = crypto
-      .createHash('md5')
-      .update(password)
-      .digest('hex')
+    const md5Password = crypto.createHash('md5').update(password).digest('hex')
     const hashPassword = bcrypt.hashSync(md5Password, 10)
     const newUser = {
       email: email,
@@ -71,10 +68,7 @@ UserTC.addResolver({
       throw Error('Email or Password incorrect.')
     }
     // normal check
-    const md5Password = crypto
-      .createHash('md5')
-      .update(password)
-      .digest('hex')
+    const md5Password = crypto.createHash('md5').update(password).digest('hex')
     if (!bcrypt.compareSync(md5Password, user.password)) {
       throw Error('Email or Password incorrect.')
     }
@@ -147,9 +141,9 @@ UserTC.addResolver({
 })
 
 export const UserQueryFields = {
-  userById: UserTC.getResolver('findById'),
-  userOne: UserTC.getResolver('findOne'),
-  userMany: UserTC.getResolver('findMany'),
+  userById: UserTC.mongooseResolvers.findById(),
+  userOne: UserTC.mongooseResolvers.findOne(),
+  userMany: UserTC.mongooseResolvers.findMany(),
   userCurrent: UserTC.getResolver('currentUser')
 }
 
