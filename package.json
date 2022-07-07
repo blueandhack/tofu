@@ -46,7 +46,7 @@
     "hbs": "~4.1.1",
     "http-errors": "~1.8.0",
     "merge-graphql-schemas": "^1.7.8",
-    "moment": "^2.27.0",
+    "moment": "^2.29.4",
     "mongoose": "^5.10.2",
     "morgan": "~1.10.0",
     "saslprep": "^1.0.3",
