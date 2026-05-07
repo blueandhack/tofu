@@ -47,7 +47,7 @@
     "http-errors": "~1.8.0",
     "merge-graphql-schemas": "^1.7.8",
     "moment": "^2.27.0",
-    "mongoose": "^5.10.2",
+    "mongoose": "^6.13.9",
     "morgan": "~1.10.0",
     "saslprep": "^1.0.3",
     "serve-favicon": "^2.5.0",
