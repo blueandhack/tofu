@@ -1,0 +1,13 @@
+services:
+  mongo:
+    image: mongo:9.0
+    ports:
+      - 127.0.0.1:27017:27017
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: tofu
+      MONGO_INITDB_ROOT_PASSWORD: tofuPassword
+    volumes:
+      - mongo:/data/db
+
+volumes:
+  mongo:
