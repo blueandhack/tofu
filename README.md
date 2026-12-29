@@ -6,6 +6,8 @@
 
 A GraphQL API starter with accounts and sessions, built on Express, Apollo Server and MongoDB. [Kelp](https://github.com/blueandhack/kelp) is the matching web client.
 
+Coding agents: start with [AGENTS.md](AGENTS.md).
+
 ## Getting started
 
 You need Node 24.15 or later, and Docker for the local database.
